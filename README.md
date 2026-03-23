@@ -1,59 +1,59 @@
-# Offline Customer Support Chatbot using Ollama & Llama 3.2
+# Offline E-Commerce Support Chatbot using Ollama & Llama 3.2
 
-## Overview
+## Project Overview
 
-This project implements an offline AI-powered customer support chatbot for an e-commerce platform using Ollama and the Llama 3.2 (3B) model.
+This project demonstrates the development of an **offline customer support chatbot** for an e-commerce platform using **Ollama** and the **Llama 3.2 (3B)** model.
 
-The chatbot processes customer queries locally without sending data to external servers, ensuring data privacy and eliminating API costs.
+The system processes user queries locally without relying on external APIs, ensuring **data privacy**, **security**, and **zero operational cost**.
 
-It also compares Zero-Shot and One-Shot prompting techniques.
-
----
-
-## Objectives
-
-* Build a chatbot that runs completely offline
-* Use Llama 3.2 (3B) for response generation
-* Apply prompt engineering techniques
-* Compare Zero-Shot vs One-Shot prompting
-* Evaluate model responses using scoring metrics
+Additionally, the project explores and compares **Zero-Shot** and **One-Shot prompting techniques** to evaluate response quality.
 
 ---
 
-## Tech Stack
+## Project Goals
+
+* Build a fully offline AI chatbot for customer support
+* Utilize Llama 3.2 (3B) for natural language generation
+* Implement prompt engineering strategies
+* Compare Zero-Shot and One-Shot prompting
+* Evaluate responses using structured scoring metrics
+
+---
+
+## Technologies Used
 
 * Python
-* Ollama
-* Llama 3.2 (3B)
-* HuggingFace Datasets
+* Ollama (Local LLM Runtime)
+* Llama 3.2 (3B Model)
+* Hugging Face Datasets
 * Requests Library
 
 ---
 
-## System Architecture
+## System Workflow
 
 ```
 User Query
    ↓
-chatbot.py (Python Script)
+chatbot.py
    ↓
-HTTP POST Request
+Prompt Template (Zero / One Shot)
    ↓
-Ollama Server (Local)
+Ollama API (Localhost)
    ↓
 Llama 3.2 Model
    ↓
 Generated Response
    ↓
-eval/results.md
+Stored in eval/results.md
 ```
 
 ---
 
-## Project Structure
+## Folder Structure
 
 ```
-offline-chatbot-ollama
+offline-ecommerce-chatbot-ollama/
 │
 ├── chatbot.py
 ├── README.md
@@ -70,40 +70,31 @@ offline-chatbot-ollama
 
 ---
 
-## How It Works
+## Working Process
 
-1. Customer queries are defined in chatbot.py
-2. Queries are inserted into prompt templates
-3. Requests are sent to the Ollama API
-4. The Llama model generates responses
-5. Results are stored in eval/results.md
+1. A set of customer queries is defined in the script
+2. Each query is inserted into prompt templates
+3. The script sends a request to the local Ollama server
+4. Llama 3.2 generates a response
+5. Outputs are logged in `eval/results.md`
 6. Responses are manually evaluated
 
 ---
 
-## Prompting Techniques
+## Prompting Strategies
 
 ### Zero-Shot Prompting
 
-The model receives only instructions and the query.
+The model receives only instructions and the query without any examples.
 
 ### One-Shot Prompting
 
-The prompt includes one example to guide the response format.
+A single example is included in the prompt to guide tone, format, and clarity.
 
 ---
 
-## Evaluation Metrics
 
-Responses are evaluated based on:
-
-* Relevance (1–5)
-* Coherence (1–5)
-* Helpfulness (1–5)
-
----
-
-## Results Summary
+## Performance Summary
 
 | Method    | Relevance | Coherence | Helpfulness |
 | --------- | --------- | --------- | ----------- |
@@ -112,40 +103,33 @@ Responses are evaluated based on:
 
 ---
 
-## Key Observations
+## Insights
 
-* One-Shot prompting improves consistency
-* Zero-Shot responses sometimes request additional details
-* Both methods produce grammatically correct outputs
+* One-Shot prompting produces slightly more structured responses
+* Zero-Shot responses are sometimes broader or less specific
+* Both methods maintain strong language quality and coherence
 
 ---
 
 ## Advantages
 
-* Runs completely offline
-* Ensures data privacy
-* No API usage cost
-* Simple setup
+* Fully offline execution
+* No dependency on external APIs
+* Enhanced data privacy
+* Cost-effective solution
 
 ---
 
 ## Limitations
 
-* No access to real-time order data
-* Slower than cloud-based models
-* Some responses may be generic
+* No real-time data access (orders, inventory, etc.)
+* Slower inference on CPU systems
+* Occasional generic or vague responses
 
 ---
 
-## Future Improvements
+## Conclusion
 
-* Integrate with real-time data sources
-* Add retrieval-based knowledge system
-* Use larger models
-* Develop a web interface
+This project shows that Llama 3.2 running locally via Ollama can effectively handle basic customer support tasks while ensuring data privacy. One-shot prompting performs slightly better than zero-shot, producing more consistent and structured responses.
 
----
 
-## Author
-
-Santhoshi
